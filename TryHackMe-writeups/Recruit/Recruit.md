@@ -70,7 +70,7 @@ The scan identified three open services. HTTP on port 80 was selected for furthe
 
 **Screenshot – Nmap Results**
 
-![Nmap scan results](images/01-nmap-scan.png)
+![Nmap scan results](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
 
 ### 5.2 Gobuster Directory Enumeration
 
@@ -102,7 +102,7 @@ HTTP status 200 indicates an accessible response, not necessarily that the under
 
 **Screenshot – Gobuster Results**
 
-![Gobuster enumeration results](images/02-gobuster-results.png)
+![Gobuster enumeration results](Screenshot_9-12-2026_121458_tryhackme.com.jpeg)
 
 ## 6. Initial Enumeration
 
@@ -112,7 +112,7 @@ After identifying the web application, its login page and publicly accessible fu
 
 The application presented a recruitment portal login interface.
 
-![Recruit login page](images/03-login-page.png)
+![Recruit login page](Screenshot_9-12-2026_121718_tryhackme.com.jpeg)
 
 ### 6.2 API Documentation
 
@@ -124,7 +124,7 @@ The application exposed an API documentation section. Its FAQ described an endpo
 
 This endpoint became relevant during file-access testing.
 
-![Recruit API documentation](images/04-api-documentation.png)
+![Recruit API documentation](Screenshot_9-12-2026_121740_tryhackme.com.jpeg)
 
 ### 6.3 Mail Log Enumeration
 
@@ -140,7 +140,7 @@ It also indicated that administrator credentials were maintained in the backend 
 
 **Security observation:** Exposing internal mail logs can disclose sensitive operational information and help attackers identify potential attack paths.
 
-![Exposed mail log](images/05-mail-log.png)
+![Exposed mail log](Screenshot_9-12-2026_121950_tryhackme.com.jpeg)
 
 ## 7. Steps of Attack
 
@@ -160,7 +160,7 @@ http://10.49.144.243/file.php?cv=config.php
 Only local files are allowed
 ```
 
-![File access restriction](images/06-file-access-test.png)
+![File access restriction](Screenshot_9-12-2026_122215_tryhackme.com.jpeg)
 
 This screenshot confirms that the tested request was rejected by the application's file restriction. It does not independently demonstrate a successful LFI exploit.
 
@@ -171,7 +171,7 @@ The supplied evidence also contains a screenshot of application configuration in
 - Credentials should not be hardcoded in application files.
 - File retrieval functionality must enforce strict path validation and access controls.
 
-![Redacted configuration evidence](images/07-config-evidence-redacted.png)
+![Redacted configuration evidence](Screenshot_9-12-2026_122258_tryhackme.com.jpeg)
 
 ### 7.2 SQL Injection Testing
 
@@ -185,7 +185,7 @@ An initial single-quote input was submitted:
 
 The application returned a MySQL syntax error, suggesting that user input was being incorporated into a database query without safe handling.
 
-![SQL error response](images/08-sql-error.png)
+![SQL error response](Screenshot_9-12-2026_12_tryhackme.com.jpeg)
 
 #### Step 1: Identifying the Number of Columns
 
@@ -207,7 +207,7 @@ A four-column payload was then tested:
 
 The application returned the candidate records along with the injected values, indicating that the query contained four columns.
 
-![Four-column UNION test](images/09-union-column-test.png)
+![Four-column UNION test](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
 
 #### Step 2: Identifying the Database
 
@@ -223,7 +223,7 @@ The result revealed the database name:
 recruit_db
 ```
 
-![Database identification](images/10-database-enumeration.png)
+![Database identification](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
 
 #### Step 3: Enumerating Database Tables
 
@@ -240,7 +240,7 @@ The discovered tables included:
 - `candidates`
 - `users`
 
-![Database table enumeration](images/11-table-enumeration.png)
+![Database table enumeration](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
 
 #### Step 4: Enumerating Table Columns
 
@@ -254,7 +254,7 @@ WHERE table_name='users'-- -
 
 The returned information exposed user-related database fields, including `username` and `password`.
 
-![Database column enumeration](images/12-column-enumeration.png)
+![Database column enumeration](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
 
 #### Step 5: Credential Exposure
 
@@ -270,7 +270,7 @@ The application returned administrator credential information.
 
 **Note:** Actual usernames, passwords, and other authentication secrets have been redacted from this public writeup.
 
-![Redacted SQL credential extraction](images/13-credential-extraction-redacted.png)
+![Redacted SQL credential extraction](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
 
 ### 7.3 Administrator Access
 
@@ -287,7 +287,7 @@ The dashboard displayed administrative functionality, including:
 
 The actual flag value is intentionally redacted.
 
-![Redacted administrator dashboard](images/14-admin-dashboard-redacted.png)
+![Redacted administrator dashboard](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
 
 ## 8. Vulnerabilities Identified
 
