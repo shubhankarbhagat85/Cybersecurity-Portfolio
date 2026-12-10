@@ -185,7 +185,7 @@ An initial single-quote input was submitted:
 
 The application returned a MySQL syntax error, suggesting that user input was being incorporated into a database query without safe handling.
 
-![SQL error response](Screenshot_9-12-2026_12_tryhackme.com.jpeg)
+![SQL error response](Screenshot_9-12-2026_122349_tryhackme.com.jpeg)
 
 #### Step 1: Identifying the Number of Columns
 
@@ -196,8 +196,9 @@ An initial one-column payload:
 ```sql
 ' UNION SELECT 1-- -
 ```
-
+![One-column UNION test](Screenshot_9-12-2026_122523_tryhackme.com.jpeg)
 returned a column mismatch error.
+![Three -column UNION test](Screenshot_9-12-2026_12269_tryhackme.com.jpeg)
 
 A four-column payload was then tested:
 
@@ -207,7 +208,7 @@ A four-column payload was then tested:
 
 The application returned the candidate records along with the injected values, indicating that the query contained four columns.
 
-![Four-column UNION test](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
+![Four-column UNION test](Screenshot_9-12-2026_122622_tryhackme.com.jpeg)
 
 #### Step 2: Identifying the Database
 
@@ -223,7 +224,7 @@ The result revealed the database name:
 recruit_db
 ```
 
-![Database identification](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
+![Database identification](Screenshot_9-12-2026_122718_tryhackme.com.jpeg)
 
 #### Step 3: Enumerating Database Tables
 
@@ -240,7 +241,7 @@ The discovered tables included:
 - `candidates`
 - `users`
 
-![Database table enumeration](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
+![Database table enumeration](Screenshot_9-12-2026_122821_tryhackme.com.jpeg)
 
 #### Step 4: Enumerating Table Columns
 
@@ -254,7 +255,7 @@ WHERE table_name='users'-- -
 
 The returned information exposed user-related database fields, including `username` and `password`.
 
-![Database column enumeration](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
+![Database column enumeration](Screenshot_9-12-2026_122945_tryhackme.com.jpeg)
 
 #### Step 5: Credential Exposure
 
@@ -270,11 +271,13 @@ The application returned administrator credential information.
 
 **Note:** Actual usernames, passwords, and other authentication secrets have been redacted from this public writeup.
 
-![Redacted SQL credential extraction](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
+![Redacted SQL credential extraction](Screenshot_9-12-2026_123115_tryhackme.com.jpeg)
 
 ### 7.3 Administrator Access
 
 The exposed administrator credentials were used to authenticate to the recruitment portal.
+
+![ Administrator Login ](Screenshot_9-12-2026_12373_tryhackme.com.jpeg)
 
 Successful authentication provided access to the administrator dashboard.
 
@@ -287,7 +290,7 @@ The dashboard displayed administrative functionality, including:
 
 The actual flag value is intentionally redacted.
 
-![Redacted administrator dashboard](Screenshot_9-12-2026_121035_tryhackme.com.jpeg)
+![Redacted administrator dashboard](Screenshot_9-12-2026_123242_tryhackme.com.jpeg)
 
 ## 8. Vulnerabilities Identified
 
