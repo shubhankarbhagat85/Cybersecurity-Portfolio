@@ -2,13 +2,13 @@
 
 ## 1. About TryHackMe
 
-TryHackMe is an online cybersecurity training platform providing practical labs in penetration testing, ethical hacking, networking, and defensive security.
+TryHackMe is an online cybersecurity training platform offering practical labs in penetration testing, ethical hacking, networking, and defensive security.
 
 ### Room Overview
 - **Room:** Support
 - **Difficulty:** Medium
 - **Target IP:** 10.49.166.245
-- **Operating System:** Linux (Ubuntu)
+- **OS:** Linux (Ubuntu)
 - **Focus:** Web Application Penetration Testing
 
 ### Key Concepts
@@ -18,7 +18,7 @@ TryHackMe is an online cybersecurity training platform providing practical labs 
 - IDOR
 - Information Disclosure
 - Command Injection
-- Remote Code Execution (RCE)
+- Remote Code Execution
 
 ---
 
@@ -39,13 +39,13 @@ nmap -sV -sC -p- 10.49.166.245
 | 22 | SSH | OpenSSH 9.6p1 |
 | 80 | HTTP | Apache 2.4.58 |
 
+![Nmap Scan Results](Screenshot_22-12-2026_125114_tryhackme.com)
+
 **Observations:**
 - SSH was accessible on port 22.
 - HTTP was accessible on port 80.
 - Apache hosted the Support Operations application.
 - The PHP session cookie did not have the HttpOnly flag enabled.
-
-![Nmap Scan Results](images/06-idor-nmap-skins.png)
 
 ### 2.2 Directory Enumeration – Gobuster
 
@@ -57,19 +57,9 @@ gobuster dir -u http://10.49.166.245 \
 -x php,html,txt
 ```
 
-**Findings:**
+The scan identified application-related resources and directories.
 
-The enumeration revealed application resources such as:
-- dashboard.php
-- api.php
-- config.php
-- info.php
-- includes/
-- skins/
-- layout/
-- js/
-
-![Gobuster Enumeration Results](images/02-it-admin-gobuster.png)
+![Gobuster Enumeration](Screenshot_22-12-2026_12586_tryhackme.com)
 
 ---
 
@@ -77,14 +67,13 @@ The enumeration revealed application resources such as:
 
 ### Step 1: Employee Authentication
 
-The application presented an Employee Authentication page.
-
-The following corporate email address was disclosed:
+The login page disclosed the corporate email address:
 
 ```text
 help@support.thm
 ```
 
+![Employee Authentication Page](Screenshot_22-12-2026_13046_tryhackme.com)
 **Tool:** FFUF
 
 ```bash
@@ -98,15 +87,17 @@ ffuf -w /usr/share/wordlists/rockyou.txt \
 
 The password parameter was tested using the RockYou wordlist.
 
-![Employee Authentication](images/03-employee-login.png)
-
-![FFUF Password Testing](images/07-ffuf-enumeration.png)
+![FFUF Password Testing](Screenshot_22-12-2026_125945_tryhackme.com)
 
 ### Step 2: Cookie Manipulation – Authorization Bypass
 
-After authentication, browser Developer Tools were inspected to examine the application's authorization values.
+After authentication, browser Developer Tools were inspected to examine the application's stored authorization values.
 
 The application used MD5 hashes to represent authorization status.
+
+The browser's storage was inspected to identify the authorization value.
+
+![Browser Cookie and Storage Inspection](Screenshot_22-12-2026_13146_tryhackme.com)
 
 **MD5 of false:**
 
@@ -126,19 +117,23 @@ Verification command:
 echo -n "true" | md5sum
 ```
 
-The authorization value was modified to represent an IT user.
+The hashes were also examined using an online hash calculator.
 
-After refreshing the application, the IT Administration Panel became accessible.
+![MD5 Hash Testing](Screenshot_22-12-2026_13243_crackstation.net)
+
+![MD5 Hash Calculation](Screenshot_22-12-2026_13436_cyberchef.org)
+
+
+
+After changing the authorization value, the IT Administration Panel became accessible.
+
+![IT Administration Panel](Screenshot_22-12-2026_1311_tryhackme.com)
 
 **Vulnerability:** Client-Side Authorization Bypass.
 
-![MD5 Hash Verification](images/05-md5-hash.png)
-
-![IT Administration Panel](images/02-it-admin-gobuster.png)
-
 ### Step 3: Internal User API Enumeration – IDOR
 
-The internal user API was examined after gaining access to the IT Administration Panel.
+The application exposed an internal user API.
 
 Initial request:
 
@@ -146,15 +141,9 @@ Initial request:
 GET /user/3
 ```
 
-Response:
+The response disclosed the authenticated user's information.
 
-```json
-{
-  "email": "help@support.thm",
-  "2FA": false,
-  "admin": false
-}
-```
+![Initial Internal User API Response](Screenshot_22-12-2026_131151_tryhackme.com)
 
 The user identifier was modified:
 
@@ -172,18 +161,16 @@ The response revealed:
 }
 ```
 
+![IDOR – Administrator Profile Disclosure](Screenshot_22-12-2026_13620_tryhackme.com)
+
 **Observations:**
 - Another user's profile could be accessed by modifying the user identifier.
 - The administrator's email address was disclosed.
-- The API did not adequately enforce object-level authorization.
+- Object-level authorization was insufficient.
 
 **Vulnerability:** Insecure Direct Object Reference (IDOR).
 
-![IDOR – Administrator User Information](images/06-idor-nmap-skins.png)
-
 ### Step 4: Skin Directory Enumeration
-
-Further examination revealed a theme-selection functionality.
 
 The following directory was accessible:
 
@@ -200,13 +187,13 @@ green.php
 red.php
 ```
 
-The application source and theme-selection functionality were inspected to investigate possible file-access weaknesses.
+![Skins Directory Listing](Screenshot_22-12-2026_13742_tryhackme.com)
 
-![Skins Directory Enumeration](images/06-idor-nmap-skins.png)
+The theme-selection functionality was further investigated to understand how the application handled file access.
 
 ### Step 5: Configuration File Disclosure
 
-Inspection of the application source revealed sensitive configuration information.
+Inspection of the application source code revealed sensitive configuration information.
 
 ```php
 <?php
@@ -218,6 +205,8 @@ $SITE_NAME = 'support_portal';
 ?>
 ```
 
+![Application Source Code and Master Password](Screenshot_22-12-2026_131233_tryhackme.com)
+
 **Findings:**
 - A master password was stored in the application configuration.
 - Sensitive configuration information was exposed.
@@ -225,11 +214,9 @@ $SITE_NAME = 'support_portal';
 
 **Vulnerability:** Sensitive Information Disclosure.
 
-![Configuration File and Master Password](images/08-config-disclosure.png)
-
 ### Step 6: Administrator Authentication
 
-The administrator email address discovered through IDOR was:
+The administrator email identified through IDOR was:
 
 ```text
 specialadmin@support.thm
@@ -237,19 +224,17 @@ specialadmin@support.thm
 
 The discovered master password was used during further administrator authentication testing.
 
+![Administrator Login](Screenshot_22-12-2026_131252_tryhackme.com)
+
 The application subsequently displayed an Administrator Access Confirmed notification.
 
-The administrator dashboard also displayed the administrator flag.
-
-![Administrator Login](images/09-admin-login.png)
-
-![Administrator Access Confirmed](images/04-admin-access.png)
+![Administrator Access Confirmation and Flag](Screenshot_22-12-2026_13134_tryhackme.com)
 
 ### Step 7: Identifying Command Injection
 
-After obtaining administrator access, the date-selection functionality in the application footer was examined.
+After obtaining administrator access, the date-selection functionality in the application footer was inspected.
 
-Browser Developer Tools revealed the following HTML option:
+The original date option was:
 
 ```html
 <option value="date:id" selected>
@@ -257,7 +242,13 @@ Browser Developer Tools revealed the following HTML option:
 </option>
 ```
 
-The value was modified to test whether additional commands could be executed.
+![Date Selection Functionality](Screenshot_22-12-2026_131332_tryhackme.com)
+
+The application's dropdown HTML was inspected using browser Developer Tools.
+
+![Date Dropdown HTML Inspection](Screenshot_22-12-2026_131912_tryhackme.com)
+
+A modified option was tested:
 
 ```html
 <option value="date +&quot;%H:%M:%S&quot;; cat /home/ubuntu/user.txt">
@@ -265,11 +256,13 @@ The value was modified to test whether additional commands could be executed.
 </option>
 ```
 
-This was used to investigate whether the application passed user-controlled input to an operating system command.
+![Modified Date Option](Screenshot_22-12-2026_13215_tryhackme.com)
+
+Additional date-related input and output were examined.
+
+
 
 **Vulnerability:** OS Command Injection.
-
-![Date Dropdown HTML Inspection](images/10-command-injection.png)
 
 ### Step 8: Command Execution and User Flag Retrieval
 
@@ -284,13 +277,13 @@ The command performs two operations:
 1. Displays the current system time.
 2. Reads the user flag file.
 
-The successful command execution demonstrated that user-controlled input could influence operating system command execution.
-
 The user flag was located at:
 
 ```text
 /home/ubuntu/user.txt
 ```
+
+Successful command execution demonstrated that user-controlled input could influence operating system command execution.
 
 ---
 
@@ -302,8 +295,8 @@ The user flag was located at:
 | Client-Side Authorization | Manipulation of authorization values enabled restricted access. |
 | IDOR | Unauthorized access to other users' information. |
 | Information Disclosure | Exposure of sensitive configuration and credentials. |
-| Insecure File Access | Potential unauthorized access to application files. |
-| Command Injection | Operating system command execution. |
+| Insecure File Access | Application file access restrictions required improvement. |
+| OS Command Injection | Operating system command execution. |
 | Missing HttpOnly Attribute | Increased session-cookie exposure to client-side scripts. |
 
 ---
@@ -311,10 +304,10 @@ The user flag was located at:
 ## 5. Recommended Remediations
 
 1. **Authentication Security:** Implement strong passwords, rate limiting, account lockout, and MFA.
-2. **Secure Authorization:** Enforce all privilege checks on the server instead of trusting client-side values.
+2. **Secure Authorization:** Enforce privilege checks on the server instead of trusting client-side values.
 3. **Prevent IDOR:** Validate object ownership and authorization on every API request.
-4. **Prevent Information Disclosure:** Restrict access to configuration files and securely store application secrets.
-5. **Secure File Access:** Disable unnecessary directory listing and use strict file-access allowlists.
+4. **Prevent Information Disclosure:** Restrict configuration file access and securely store application secrets.
+5. **Secure File Access:** Disable unnecessary directory listing and implement strict file-access allowlists.
 6. **Prevent Command Injection:** Avoid passing user-controlled input to shell execution functions. Prefer native application functions.
 7. **Secure Session Management:** Enable HttpOnly, Secure, and appropriate SameSite cookie attributes.
 
@@ -330,7 +323,7 @@ Sensitive configuration information was subsequently discovered, followed by adm
 
 The exercise highlighted the importance of server-side authorization, secure configuration management, API security, and proper input validation.
 
-**Key Takeaway:** Individual vulnerabilities can have a much greater impact when chained together, potentially resulting in unauthorized administrative access and remote command execution.
+**Key Takeaway:** Individual vulnerabilities can have a significantly greater impact when chained together, potentially resulting in unauthorized administrative access and remote command execution.
 
 ### Tools Used
 - Nmap
