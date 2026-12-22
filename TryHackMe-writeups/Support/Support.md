@@ -39,7 +39,7 @@ nmap -sV -sC -p- 10.49.166.245
 | 22 | SSH | OpenSSH 9.6p1 |
 | 80 | HTTP | Apache 2.4.58 |
 
-![Nmap Scan Results](Screenshot_22-12-2026_125114_tryhackme.com)
+![Nmap Scan Results](Screenshot_22-12-2026_125114_tryhackme.com.jpeg)
 
 **Observations:**
 - SSH was accessible on port 22.
@@ -59,7 +59,7 @@ gobuster dir -u http://10.49.166.245 \
 
 The scan identified application-related resources and directories.
 
-![Gobuster Enumeration](Screenshot_22-12-2026_12586_tryhackme.com)
+![Gobuster Enumeration](Screenshot_22-12-2026_12586_tryhackme.com.jpeg)
 
 ---
 
@@ -73,7 +73,7 @@ The login page disclosed the corporate email address:
 help@support.thm
 ```
 
-![Employee Authentication Page](Screenshot_22-12-2026_13046_tryhackme.com)
+![Employee Authentication Page](Screenshot_22-12-2026_13046_tryhackme.com.jpeg)
 **Tool:** FFUF
 
 ```bash
@@ -87,7 +87,7 @@ ffuf -w /usr/share/wordlists/rockyou.txt \
 
 The password parameter was tested using the RockYou wordlist.
 
-![FFUF Password Testing](Screenshot_22-12-2026_125945_tryhackme.com)
+![FFUF Password Testing](Screenshot_22-12-2026_125945_tryhackme.com.jpeg)
 
 ### Step 2: Cookie Manipulation – Authorization Bypass
 
@@ -97,7 +97,7 @@ The application used MD5 hashes to represent authorization status.
 
 The browser's storage was inspected to identify the authorization value.
 
-![Browser Cookie and Storage Inspection](Screenshot_22-12-2026_13146_tryhackme.com)
+![Browser Cookie and Storage Inspection](Screenshot_22-12-2026_13146_tryhackme.com.jpeg)
 
 **MD5 of false:**
 
@@ -119,15 +119,15 @@ echo -n "true" | md5sum
 
 The hashes were also examined using an online hash calculator.
 
-![MD5 Hash Testing](Screenshot_22-12-2026_13243_crackstation.net)
+![MD5 Hash Testing](Screenshot_22-12-2026_13243_crackstation.net.jpeg)
 
-![MD5 Hash Calculation](Screenshot_22-12-2026_13436_cyberchef.org)
+![MD5 Hash Calculation](Screenshot_22-12-2026_13436_cyberchef.org.jpeg)
 
 
 
 After changing the authorization value, the IT Administration Panel became accessible.
 
-![IT Administration Panel](Screenshot_22-12-2026_1311_tryhackme.com)
+![IT Administration Panel](Screenshot_22-12-2026_1311_tryhackme.com.jpeg)
 
 **Vulnerability:** Client-Side Authorization Bypass.
 
@@ -143,7 +143,7 @@ GET /user/3
 
 The response disclosed the authenticated user's information.
 
-![Initial Internal User API Response](Screenshot_22-12-2026_131151_tryhackme.com)
+![Initial Internal User API Response](Screenshot_22-12-2026_131151_tryhackme.com.jpeg)
 
 The user identifier was modified:
 
@@ -161,7 +161,7 @@ The response revealed:
 }
 ```
 
-![IDOR – Administrator Profile Disclosure](Screenshot_22-12-2026_13620_tryhackme.com)
+![IDOR – Administrator Profile Disclosure](Screenshot_22-12-2026_13620_tryhackme.com.jpeg)
 
 **Observations:**
 - Another user's profile could be accessed by modifying the user identifier.
@@ -187,7 +187,7 @@ green.php
 red.php
 ```
 
-![Skins Directory Listing](Screenshot_22-12-2026_13742_tryhackme.com)
+![Skins Directory Listing](Screenshot_22-12-2026_13742_tryhackme.com.jpeg)
 
 The theme-selection functionality was further investigated to understand how the application handled file access.
 
@@ -205,7 +205,7 @@ $SITE_NAME = 'support_portal';
 ?>
 ```
 
-![Application Source Code and Master Password](Screenshot_22-12-2026_131233_tryhackme.com)
+![Application Source Code and Master Password](Screenshot_22-12-2026_131233_tryhackme.com.jpeg)
 
 **Findings:**
 - A master password was stored in the application configuration.
@@ -224,11 +224,11 @@ specialadmin@support.thm
 
 The discovered master password was used during further administrator authentication testing.
 
-![Administrator Login](Screenshot_22-12-2026_131252_tryhackme.com)
+![Administrator Login](Screenshot_22-12-2026_131252_tryhackme.com.jpeg)
 
 The application subsequently displayed an Administrator Access Confirmed notification.
 
-![Administrator Access Confirmation and Flag](Screenshot_22-12-2026_13134_tryhackme.com)
+![Administrator Access Confirmation and Flag](Screenshot_22-12-2026_13134_tryhackme.com.jpeg)
 
 ### Step 7: Identifying Command Injection
 
@@ -242,11 +242,11 @@ The original date option was:
 </option>
 ```
 
-![Date Selection Functionality](Screenshot_22-12-2026_131332_tryhackme.com)
+![Date Selection Functionality](Screenshot_22-12-2026_131332_tryhackme.com.jpeg)
 
 The application's dropdown HTML was inspected using browser Developer Tools.
 
-![Date Dropdown HTML Inspection](Screenshot_22-12-2026_131912_tryhackme.com)
+![Date Dropdown HTML Inspection](Screenshot_22-12-2026_131912_tryhackme.com.jpeg)
 
 A modified option was tested:
 
@@ -256,7 +256,7 @@ A modified option was tested:
 </option>
 ```
 
-![Modified Date Option](Screenshot_22-12-2026_13215_tryhackme.com)
+![Modified Date Option](Screenshot_22-12-2026_13215_tryhackme.com.jpeg)
 
 Additional date-related input and output were examined.
 
