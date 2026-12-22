@@ -282,6 +282,7 @@ The user flag was located at:
 ```text
 /home/ubuntu/user.txt
 ```
+![Modified Date Option](image-25.png)
 
 Successful command execution demonstrated that user-controlled input could influence operating system command execution.
 
