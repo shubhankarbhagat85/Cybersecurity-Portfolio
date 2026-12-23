@@ -1,0 +1,43 @@
+# SSH Authentication Testing – Lab Wordlist
+
+Purpose: Educational testing of SSH authentication in an authorized local environment.
+
+# Username-based entries
+user1
+user2
+user3
+username
+username1
+username123
+admin
+admin123
+root
+testuser
+testuser1
+student
+student123
+labuser
+labuser1
+
+# Kali Linux lab entries
+kali
+kali1
+kali123
+kali2026
+kalilinux
+kali-user
+kali1234
+
+# Generic lab test entries
+password
+password123
+test123
+welcome
+letmein
+qwerty
+abc123
+123456
+12345678
+linux123
+ssh-test
+lab-test
