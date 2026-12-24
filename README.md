@@ -20,9 +20,9 @@ Hands-on penetration testing labs covering reconnaissance, enumeration, exploita
 
 |     ROOM     | FOCUS AREA |
 |:---|:---
-| [Recruit]  | Web Application Penetration Testing      |
-| [Support]  | Network & Active Directory Enumeration    |
-| [Interceptor] | Penetration Testing    |
+| [Recruit](https://github.com/shubhankarbhagat85/Cybersecurity-Portfolio/tree/main/TryHackMe-writeups/Recruit)  | Web Application Penetration Testing      |
+| [Support](https://github.com/shubhankarbhagat85/Cybersecurity-Portfolio/tree/main/TryHackMe-writeups/Support)  | Network & Active Directory Enumeration    |
+| [Interceptor](https://github.com/shubhankarbhagat85/Cybersecurity-Portfolio/tree/main/TryHackMe-writeups/Interceptor) | Penetration Testing    |
 
 ##  Security Projects
 
