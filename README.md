@@ -91,19 +91,19 @@ Cybersecurity-Portfolio/
 │
 ├── README.md
 │
-├── TryHackMe/
+├── TryHackMe-writeups/
 │   ├── Recruit/
-│   │   └── README.md
+│   │   └── Recruit.md
 │   ├── Support/
-│   │   └── README.md
+│   │   └── Support.md
 │   └── Interceptor/
-│       └── README.md
+│       └── Interceptor.md
 │
-└── Projects/
-    ├── OWASP-Juice-Shop-VAPT/
-    │   └── README.md
-    └── Penligent-Metasploitable-VAPT/
-        └── README.md
+└── Projects-Reports/
+    ├── Manual-VAPT/
+    │   └── OWASP.md
+    └── Automated-VAPT/
+        └── PentestGPT.md
 ```
 
 ## About This Repository
