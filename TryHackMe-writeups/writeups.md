@@ -6,9 +6,9 @@ Welcome to my TryHackMe Writeups repository. This repository documents my hands-
 
 | Room | Focus Area | Report |
 |---|---|---|
-| Recruit | Reconnaissance, Enumeration & Exploitation | [View Writeup](Recruit/README.md) |
-| Support | Network Enumeration & Exploitation | [View Writeup](Support/README.md) |
-| Interceptor | Security Testing & Exploitation | [View Writeup](Interceptor/README.md) |
+| Recruit | Reconnaissance, Enumeration & Exploitation | [View Writeup](https://github.com/shubhankarbhagat85/Cybersecurity-Portfolio/edit/main/TryHackMe-writeups/Recruit/Recruit.md) |
+| Support | Network Enumeration & Exploitation | [View Writeup](https://github.com/shubhankarbhagat85/Cybersecurity-Portfolio/edit/main/TryHackMe-writeups/Support/Support.md) |
+| Interceptor | Security Testing & Exploitation | [View Writeup](https://github.com/shubhankarbhagat85/Cybersecurity-Portfolio/edit/main/TryHackMe-writeups/Interceptor/Interceptor.md) |
 
 ## 🎯 Learning Objectives
 
