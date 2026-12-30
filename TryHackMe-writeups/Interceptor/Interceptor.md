@@ -94,7 +94,7 @@ nmap -sC -sV -p- 10.48.189.53
 ```
 ### Screenshot – Nmap Scan
 
-![Nmap Scan](images/Screenshot_29-12-2026_185254_tryhackme.com.jpeg)
+![Nmap Scan](Screenshot_29-12-2026_185254_tryhackme.com.jpeg)
 
 **Command explanation:**
 
@@ -130,7 +130,7 @@ gobuster dir -u "http://$IP" \
 ```
 ### Screenshot – Gobuster Results
 
-![Gobuster](images/Screenshot_29-12-2026_18581_tryhackme.com.jpeg)
+![Gobuster](Screenshot_29-12-2026_18581_tryhackme.com.jpeg)
 
 **Command explanation:**
 
@@ -170,7 +170,7 @@ The login functionality became the primary entry point for further investigation
 
 ### Screenshot – MediaHub Landing Page
 
-![MediaHub](images/Screenshot_29-12-2026_185938_tryhackme.com.jpeg)
+![MediaHub](Screenshot_29-12-2026_185938_tryhackme.com.jpeg)
 
 ## 4.2 Login Page Enumeration
 
@@ -183,7 +183,7 @@ The authentication request was subsequently examined using Burp Suite to underst
 
 ### Screenshot – Login Page
 
-![Login Page](images/Screenshot_29-12-2026_185947_tryhackme.com.jpeg)
+![Login Page](Screenshot_29-12-2026_185947_tryhackme.com.jpeg)
 
 ## 4.3 Discovering the Backup File – login.php.bak
 
@@ -213,11 +213,11 @@ Backup files should never be stored inside publicly accessible web directories, 
 
 ### Screenshot – Downloaded Backup File
 
-![Backup File](images/Screenshot_29-12-2026_1917_tryhackme.com.jpeg)
+![Backup File](Screenshot_29-12-2026_1917_tryhackme.com.jpeg)
 
 ### Screenshot – Backup Source Code
 
-![Backup Source Code](images/Screenshot_29-12-2026_19231_tryhackme.com.jpeg)
+![Backup Source Code](Screenshot_29-12-2026_19231_tryhackme.com.jpeg)
 
 ---
 
@@ -249,7 +249,7 @@ The custom wordlist was prepared for subsequent authentication testing.
 
 ### Screenshot – Custom Wordlist
 
-![Wordlist](images/Screenshot_29-12-2026_19107_tryhackme.com.jpeg)
+![Wordlist](Screenshot_29-12-2026_19107_tryhackme.com.jpeg)
 
 ## 5.2 Burp Suite Proxy Configuration
 
@@ -271,11 +271,11 @@ The intercepted request was then forwarded to Burp Suite Intruder.
 
 ### Screenshot – FoxyProxy Configuration
 
-![FoxyProxy](images/Screenshot_29-12-2026_19310_tryhackme.com.jpeg)
+![FoxyProxy](Screenshot_29-12-2026_19310_tryhackme.com.jpeg)
 
 ### Screenshot – Login Request Interception
 
-![Intercepted Request](images/Screenshot_29-12-2026_19541_tryhackme.com.jpeg)
+![Intercepted Request](Screenshot_29-12-2026_1960_tryhackme.com.jpeg)
 
 ## 5.3 Authentication Testing Using Burp Suite Intruder
 
@@ -310,7 +310,7 @@ It is useful when testing authentication mechanisms that accept multiple input p
 
 ### Screenshot – Intruder Configuration
 
-![Intruder Configuration](images/Screenshot_29-12-2026_191053_tryhackme.com.jpeg)
+![Intruder Configuration](Screenshot_29-12-2026_191053_tryhackme.com.jpeg)
 
 ## 5.4 Analyzing Intruder Results
 
@@ -342,7 +342,7 @@ The application then presented a Two-Factor Verification page.
 
 ### Screenshot – Authentication Request
 
-![Authentication](images/Screenshot_29-12-2026_191355_tryhackme.com.jpeg)
+![Authentication](Screenshot_29-12-2026_191355_tryhackme.com.jpeg)
 
 ## 5.6 OTP Verification
 
@@ -356,11 +356,11 @@ This confirmed that the second authentication stage was active.
 
 ### Screenshot – OTP Verification Page
 
-![OTP Page](images/Screenshot_29-12-2026_191521_tryhackme.com.jpeg)
+![OTP Page](Screenshot_29-12-2026_191521_tryhackme.com.jpeg)
 
 ### Screenshot – Invalid OTP Response
 
-![Invalid OTP](images/Screenshot_29-12-2026_191532_tryhackme.com.jpeg)
+![Invalid OTP](Screenshot_29-12-2026_191532_tryhackme.com.jpeg)
 
 ## 5.7 OTP Parameter Manipulation Using Burp Suite Repeater
 
@@ -411,11 +411,11 @@ Security-critical authentication decisions must never depend on client-controlle
 
 ### Screenshot – Intercepted OTP Request
 
-![OTP Request](images/Screenshot_29-12-2026_19167_tryhackme.com.jpeg)
+![OTP Request](Screenshot_29-12-2026_185254_tryhackme.com.jpeg)
 
 ### Screenshot – OTP Parameter Manipulation
 
-![OTP Bypass](images/Screenshot_29-12-2026_19185_tryhackme.com.jpeg)
+![OTP Bypass](Screenshot_29-12-2026_191740_tryhackme.com.jpeg)
 
 ## 5.8 Accessing the Admin Dashboard
 
@@ -436,7 +436,7 @@ The dashboard also displayed an administrative challenge flag.
 
 ### Screenshot – Admin Dashboard
 
-![Admin Dashboard](images/Screenshot_29-12-2026_191851_tryhackme.com.jpeg)
+![Admin Dashboard](Screenshot_29-12-2026_191851_tryhackme.com.jpeg)
 
 ## 5.9 Investigating the Import Feed Functionality
 
@@ -458,7 +458,7 @@ The corresponding request was intercepted through Burp Suite.
 
 ### Screenshot – Import Feed Functionality
 
-![Import Feed](images/Screenshot_29-12-2026_191851_tryhackme.com.jpeg)
+![Import Feed](Screenshot_29-12-2026_191935_tryhackme.com.jpeg)
 
 ### Testing Local Network Access
 
@@ -478,7 +478,7 @@ This indicated that the application implemented restrictions against private net
 
 ### Screenshot – Private Network Access Blocked
 
-![Private Network Blocked](images/Screenshot_29-12-2026_191935_tryhackme.com.jpeg)
+![Private Network Blocked](Screenshot_29-12-2026_185254_tryhackme.com.jpeg)
 
 ### Intercepting the Import Feed Request
 
@@ -494,7 +494,7 @@ The request contained a URL parameter controlling the resource fetched by the ap
 
 ### Screenshot – Import Feed API Request
 
-![Import Feed API](images/Screenshot_29-12-2026_19208_tryhackme.com.jpeg)
+![Import Feed API](Screenshot_29-12-2026_185254_tryhackme.com.jpeg)
 
 ### Analyzing the Request in Repeater
 
@@ -504,7 +504,7 @@ The request parameters and server responses were examined during testing.
 
 ### Screenshot – Import Feed Request Analysis
 
-![Import Feed Repeater](images/Screenshot_29-12-2026_192040_tryhackme.com.jpeg)
+![Import Feed Repeater](Screenshot_29-12-2026_19208_tryhackme.com.jpeg)
 
 ## 5.10 Investigating Local File Retrieval
 
@@ -522,7 +522,7 @@ The captured evidence demonstrates the local file retrieval investigation. Howev
 
 ### Screenshot – Local File Retrieval Attempt
 
-![File Retrieval](images/Screenshot_29-12-2026_192312_tryhackme.com.jpeg)
+![File Retrieval](Screenshot_29-12-2026_192312_tryhackme.com.jpeg)
 
 ---
 
